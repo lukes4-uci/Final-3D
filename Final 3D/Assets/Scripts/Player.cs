@@ -42,6 +42,8 @@ public class Player : MonoBehaviour
         //      and horizontal input.
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
+
+        transform.Translate(vertical * _moveSpeed * Time.deltaTime, horizontal * _moveSpeed * Time.deltaTime, 0);
         
 
         // This rotates the ball as you move.
