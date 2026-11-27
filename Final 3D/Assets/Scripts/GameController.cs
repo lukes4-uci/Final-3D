@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameController : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject _gameOverUI;
 
     // Add member variables to store references to all of the UI text.
+    [SerializeField] private TMP_Text timerText;
+
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -34,6 +37,7 @@ public class GameController : MonoBehaviour
             _timeRemaining -= Time.deltaTime;
             
             // Update the game timer text.
+            timerText.text = "Time remaining: " + _timeRemaining;
 
             if (_timeRemaining <= 0)
             {
@@ -53,6 +57,7 @@ public class GameController : MonoBehaviour
         _timeRemaining = _maxTimeSeconds;
         
         // Update the game timer text.
+        timerText.text = "Time remaining: " + _timeRemaining;
     }
 
     // ------------------------------------------------------------------------
