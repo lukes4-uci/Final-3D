@@ -201,7 +201,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 14032023}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 463518607}
+        m_TargetAssemblyTypeName: GameController, Assembly-CSharp
+        m_MethodName: StartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &14032023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1475,7 +1487,7 @@ GameObject:
   - component: {fileID: 1159878791}
   m_Layer: 0
   m_Name: Terrain
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -3165,6 +3177,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6376632930733075274}
   - component: {fileID: 850208828028553962}
+  - component: {fileID: 6885958439693808040}
   m_Layer: 0
   m_Name: Mesh
   m_TagString: Untagged
@@ -3172,6 +3185,33 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!54 &6885958439693808040
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6885958439693808039}
+  serializedVersion: 5
+  m_Mass: 1.2
+  m_LinearDamping: 0
+  m_AngularDamping: 0.1
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 10
+  m_CollisionDetection: 0
 --- !u!1 &6970421558965573327
 GameObject:
   m_ObjectHideFlags: 0
@@ -3248,7 +3288,7 @@ Transform:
   m_GameObject: {fileID: 6970421558965573327}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 39.9, y: 9.250002, z: 27.32}
+  m_LocalPosition: {x: 39.9, y: 1.2500019, z: 27.32}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3272,7 +3312,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _torqueForce: 2
   _ballRigidbody: {fileID: 1407490311}
-  _playerRigidbody: {fileID: 0}
+  _playerRigidbody: {fileID: 7777780150010006647}
   _animator: {fileID: 0}
   _moveSpeed: 6
   _jump: 5
@@ -3304,8 +3344,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 10
   m_CollisionDetection: 0
---- !u!136 &7777780150010006648
-CapsuleCollider:
+--- !u!65 &7777780150010006648
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -3322,11 +3362,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.6821978
-  m_Height: 1.4434376
-  m_Direction: 2
-  m_Center: {x: 0, y: 0.49259448, z: 0.029400826}
+  serializedVersion: 3
+  m_Size: {x: 0.574798, y: 1.2318972, z: 1.1161892}
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!4 &8441510213488159696
 Transform:
   m_ObjectHideFlags: 0
