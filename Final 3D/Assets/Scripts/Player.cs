@@ -43,12 +43,22 @@ public class Player : MonoBehaviour
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
 
+        if(Mathf.Abs(vertical) > 0.2 || Mathf.Abs(horizontal) > 0.2)
+        {
+            _animator.SetBool("isIdle", false);
+        }
+        else
+        {
+            _animator.SetBool("isIdle", true);
+        }
         transform.Translate(horizontal * _moveSpeed * Time.deltaTime, 0, vertical * _moveSpeed * Time.deltaTime);
+
         if(Input.GetKeyDown(KeyCode.Space) && _isGrounded)
         {
             Debug.Log("trying to jump!");
             _isGrounded = false;
             _playerRigidbody.AddForce(_jump * Vector3.up, ForceMode.Impulse);
+            _animator.SetTrigger("jump");
         }
         
 
@@ -64,15 +74,6 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     // Utilize a COLLISION method to prevent the player from double jumping.
     // The player should only be able to jump after making contact with the ground.
-
-    // private void OnCollisionExit (Collision collision)
-    // {
-    //     if(collision.gameObject.tag == "Ground")
-    //     {
-    //         Debug.Log("off ground!");
-    //         _isGrounded = false;
-    //     }
-    // }
 
     private void OnCollisionEnter(Collision collision)
     {

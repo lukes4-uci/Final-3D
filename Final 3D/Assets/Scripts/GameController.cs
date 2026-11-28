@@ -12,6 +12,11 @@ public class GameController : MonoBehaviour
 
     // Add member variables to store references to all of the UI text.
     [SerializeField] private TMP_Text timerText;
+    [SerializeField] private TMP_Text pointsText;
+    [SerializeField] private TMP_Text commonText;
+    [SerializeField] private TMP_Text uncommonText;
+    [SerializeField] private TMP_Text rareText;
+    
 
 
     private int _commonPoints;
@@ -74,6 +79,9 @@ public class GameController : MonoBehaviour
         _gameOverUI.SetActive(true);
 
         // Update the final score text in the game over UI.
+        commonText.text = _commonPoints + " common";
+        uncommonText.text = _uncommonPoints + " uncommon";
+        rareText.text = _rarePoints + " rare";
     }
 
     // ------------------------------------------------------------------------
@@ -87,20 +95,44 @@ public class GameController : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a paramter to this method to represent the item's rarity.
-    public void CollectItem ()
+    public void CollectItem (int rarity)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
+        switch (rarity)
+        {
+            case 1:
+                _commonPoints++;
+                break;
+            case 2:
+                _uncommonPoints++;
+                break;
+            case 3:
+                _rarePoints++;
+                break;
+        }
         
 
         UpdatePointsText();
     }
 
     // ------------------------------------------------------------------------
-    public void RemoveItem ()
+    public void RemoveItem (int rarity)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
+        switch (rarity)
+        {
+            case 1:
+                _commonPoints--;
+                break;
+            case 2:
+                _uncommonPoints--;
+                break;
+            case 3:
+                _rarePoints--;
+                break;
+        }
         
         UpdatePointsText();
     }
@@ -109,5 +141,6 @@ public class GameController : MonoBehaviour
     private void UpdatePointsText()
     {
         // Update your points text.
+        pointsText.text = "Final Score: " + (1 * _commonPoints + 2 * _uncommonPoints + 3 * _rarePoints);
     }
 }
