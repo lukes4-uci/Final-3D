@@ -9,10 +9,10 @@ TODO.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-TODO.
+ui is very clear and sound effects work, but it does feel like there aren't a lot of collectables for this type of game
 
 #### Report 2
-TODO.
+mechanically everything works well, however items are a bit sparse and the sphere can phase through and get blocked off by buildings and terrain. other than that though there's no very obvious problems
 
 ### Milestone 2
 #### Report 1
