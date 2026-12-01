@@ -62,4 +62,11 @@ public class NPC : MonoBehaviour
     // IF this NPC was previously captured in the Katamari,
     //      then when it collides with something,
     //      it should explode.
+    public void OnCollisionEnter(Collision collision)
+    {
+        if(_wasCaptured)
+        {
+            //explode
+        }
+    }
 }

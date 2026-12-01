@@ -3,6 +3,13 @@ using UnityEngine;
 
 // Add an enum to represent an item's rarity.
 
+public enum CollectableRarity
+{
+    common, 
+    uncommon, 
+    rare
+}
+
 public class Collectable : MonoBehaviour
 {
     // Add a member varible to represent each collectable's rarity. Make sure
@@ -12,7 +19,7 @@ public class Collectable : MonoBehaviour
     private Rigidbody _rigidbody;
     private GameController _gameController;
 
-    [SerializeField] private int rarity;
+    [SerializeField] private CollectableRarity rarity = CollectableRarity.common;
 
     // ------------------------------------------------------------------------
     private void Start ()

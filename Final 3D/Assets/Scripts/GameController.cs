@@ -16,6 +16,9 @@ public class GameController : MonoBehaviour
     [SerializeField] private TMP_Text commonText;
     [SerializeField] private TMP_Text uncommonText;
     [SerializeField] private TMP_Text rareText;
+    [SerializeField] private TMP_Text commonTextFinal;
+    [SerializeField] private TMP_Text uncommonTextFinal;
+    [SerializeField] private TMP_Text rareTextFinal;
     
 
 
@@ -37,12 +40,17 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Update()
     {
+        commonText.text = "common: " + _commonPoints;
+        uncommonText.text = "uncommon: " + _uncommonPoints;
+        rareText.text = "rare: " + _rarePoints;
         if (_runGame)
         {
             _timeRemaining -= Time.deltaTime;
             
             // Update the game timer text.
             timerText.text = "Time remaining: " + _timeRemaining;
+
+            
 
             if (_timeRemaining <= 0)
             {
@@ -63,6 +71,7 @@ public class GameController : MonoBehaviour
         
         // Update the game timer text.
         timerText.text = "Time remaining: " + _timeRemaining;
+
     }
 
     // ------------------------------------------------------------------------
@@ -75,13 +84,15 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     private void EndGame()
     {
+        
         SetGameEnabled(false);
         _gameOverUI.SetActive(true);
+        
 
         // Update the final score text in the game over UI.
-        commonText.text = _commonPoints + " common";
-        uncommonText.text = _uncommonPoints + " uncommon";
-        rareText.text = _rarePoints + " rare";
+        commonTextFinal.text = _commonPoints + " common";
+        uncommonTextFinal.text = _uncommonPoints + " uncommon";
+        rareTextFinal.text = _rarePoints + " rare";
     }
 
     // ------------------------------------------------------------------------
@@ -95,19 +106,19 @@ public class GameController : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a paramter to this method to represent the item's rarity.
-    public void CollectItem (int rarity)
+    public void CollectItem (CollectableRarity rarity)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
         switch (rarity)
         {
-            case 1:
+            case CollectableRarity.common:
                 _commonPoints++;
                 break;
-            case 2:
+            case CollectableRarity.uncommon:
                 _uncommonPoints++;
                 break;
-            case 3:
+            case CollectableRarity.rare:
                 _rarePoints++;
                 break;
         }
@@ -117,19 +128,19 @@ public class GameController : MonoBehaviour
     }
 
     // ------------------------------------------------------------------------
-    public void RemoveItem (int rarity)
+    public void RemoveItem (CollectableRarity rarity)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
         switch (rarity)
         {
-            case 1:
+            case CollectableRarity.common:
                 _commonPoints--;
                 break;
-            case 2:
+            case CollectableRarity.uncommon:
                 _uncommonPoints--;
                 break;
-            case 3:
+            case CollectableRarity.rare:
                 _rarePoints--;
                 break;
         }
