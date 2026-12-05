@@ -40,9 +40,9 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Update()
     {
-        commonText.text = "common: " + _commonPoints;
-        uncommonText.text = "uncommon: " + _uncommonPoints;
-        rareText.text = "rare: " + _rarePoints;
+        commonText.text = "Common: " + _commonPoints;
+        uncommonText.text = "Uncommon: " + _uncommonPoints;
+        rareText.text = "Rare: " + _rarePoints;
         if (_runGame)
         {
             _timeRemaining -= Time.deltaTime;

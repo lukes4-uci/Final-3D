@@ -16,7 +16,7 @@ public class Katamari : MonoBehaviour
     [SerializeField] private List<Collectable> _katamariCollection;
     [SerializeField] private float dropLaunch = 5;
 
-    [SerializeField] private Collision collidedObstacle = null;
+    // [SerializeField] private Collision collidedObstacle = null;
     // Add a member variable to represent a LIST of all of the Collectable 
     //      objects we've collected named _katamariCollection.
     // Then, uncomment the code in SetSpherePosition().
@@ -68,9 +68,9 @@ public class Katamari : MonoBehaviour
     {
         // Modify this if statement to ALSO check if we have any entries in our
         //  katamari collection.
-        if(collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count > 0 && collidedObstacle == null)
+        if(collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count > 0)
         {
-            collidedObstacle = collision;
+            // collidedObstacle = collision;
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
             _katamariCollider.gameObject.transform.localScale -= Vector3.one * _radiusGrowAmount;
             // AFTER changing its size, call SetSpherePosition() to fix its position.
@@ -98,13 +98,13 @@ public class Katamari : MonoBehaviour
     }
 
 
-    private void OnCollisionExit(Collision collision)
-    {
-        if(collidedObstacle != null && collision.gameObject.tag == "Obstacle")
-        {
-            collidedObstacle = null;
-        }
-    }
+    // private void OnCollisionExit(Collision collision)
+    // {
+    //     if(collidedObstacle != null && collision.gameObject.tag == "Obstacle")
+    //     {
+    //         collidedObstacle = null;
+    //     }
+    // }
 
     // ------------------------------------------------------------------------
     // Uncomment this method by removing the /* and */ AFTER you've added the
