@@ -48,7 +48,7 @@ public class GameController : MonoBehaviour
             _timeRemaining -= Time.deltaTime;
             
             // Update the game timer text.
-            timerText.text = "Time remaining: " + _timeRemaining;
+            timerText.text = "Time remaining: " + Mathf.Max(0f, Mathf.Round(_timeRemaining));
 
             
 

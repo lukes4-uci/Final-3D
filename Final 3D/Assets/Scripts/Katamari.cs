@@ -1,5 +1,6 @@
 // using System;
 using System.Collections.Generic;
+using System.Numerics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,21 +33,22 @@ public class Katamari : MonoBehaviour
         // Find the Collectable Component on the object we collided with.
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
+        Collectable newCollectable = otherCollider.gameObject.GetComponent<Collectable>();
 
-        if(otherCollider.gameObject.tag == "Collectable" && otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) {
+        if(newCollectable != null && otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) {
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
             //      by _radiusGrowAmount.
             // AFTER growing the sphere, call SetSpherePosition() to update the sphere's position.
-            _katamariCollider.gameObject.transform.localScale += Vector3.one * _radiusGrowAmount;
-            SetSpherePosition();
+            _katamariCollider.gameObject.transform.localScale += UnityEngine.Vector3.one * _radiusGrowAmount;
 
             // Add the new Collectable to our list of hit objects.
-            Collectable newCollectable = otherCollider.gameObject.GetComponent<Collectable>();
             _katamariCollection.Add(newCollectable);
             
 
             // Tell the Collectable that we want to collect it.
             newCollectable.Collect(gameObject);
+            
+            SetSpherePosition();
 
             // If the object has an NPC Component, let it know about being collected
             //      by calling PickUp on the NPC.
@@ -72,9 +74,8 @@ public class Katamari : MonoBehaviour
         {
             // collidedObstacle = collision;
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
-            _katamariCollider.gameObject.transform.localScale -= Vector3.one * _radiusGrowAmount;
+            _katamariCollider.gameObject.transform.localScale -= UnityEngine.Vector3.one * _radiusGrowAmount;
             // AFTER changing its size, call SetSpherePosition() to fix its position.
-            SetSpherePosition();
             
 
             // Grab a RANDOM member of our katamari collection.
@@ -82,13 +83,16 @@ public class Katamari : MonoBehaviour
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
             // Then, DROP that Collectable.
             Collectable droppedCollectable = _katamariCollection[dropIndex];
-            droppedCollectable.Drop(transform.position + Vector3.up * dropLaunch);
-            _katamariCollection.RemoveAt(dropIndex);
+            droppedCollectable.Drop(transform.position + UnityEngine.Vector3.up * dropLaunch + UnityEngine.Vector3.back);
+            _katamariCollection.Remove(droppedCollectable);
+            Debug.Log($"Ejected item: {droppedCollectable.name} because of {collision.gameObject.name}!");
+            SetSpherePosition();
 
             NPC npc = droppedCollectable.GetComponent<NPC>();
             if(npc != null)
             {
                 npc.enabled = true;
+                npc.SetWasCaptured(true);
             }
 
             // Finally, remove the entry from the _katamariCollection.

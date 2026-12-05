@@ -17,6 +17,7 @@ public class NPC : MonoBehaviour
     private void Start()
     {
         _playerTransform = GameObject.FindWithTag("Player").transform;
+        _wasCaptured = false;
     }
 
     // ------------------------------------------------------------------------
@@ -51,10 +52,19 @@ public class NPC : MonoBehaviour
     // You don't need to code anything in this method :)
     public void PickUp ()
     {
-        _wasCaptured = true;
+        foreach(Collider collider in gameObject.GetComponents<Collider>())
+        {
+            collider.enabled = false;
+        }
+        // _wasCaptured = true;
         _navAgent.enabled = false;
         enabled = false;
         _animator.SetBool("trapped", true);
+    }
+
+    public void SetWasCaptured(bool newVal)
+    {
+        _wasCaptured = newVal;
     }
 
     // ------------------------------------------------------------------------

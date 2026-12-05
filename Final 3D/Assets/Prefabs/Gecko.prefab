@@ -160,7 +160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC
   _interactDistance: 10
-  _runDistance: 20
+  _runDistance: 10
   _animator: {fileID: 6915523022203900631}
   _navAgent: {fileID: 8273225062263208430}
   _explosionVFX: {fileID: 7073228554138895060, guid: ceb0e9b465521d94ab8cab12f54e3922, type: 3}
