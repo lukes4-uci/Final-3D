@@ -50,6 +50,11 @@ public class Katamari : MonoBehaviour
 
             // If the object has an NPC Component, let it know about being collected
             //      by calling PickUp on the NPC.
+            NPC npc = newCollectable.GetComponent<NPC>();
+            if(npc != null)
+            {
+                npc.PickUp();
+            }
             
 
             _equipAudioSource.Play();
@@ -76,8 +81,15 @@ public class Katamari : MonoBehaviour
             int dropIndex = Random.Range(0, _katamariCollection.Count - 1);
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
             // Then, DROP that Collectable.
-            _katamariCollection[dropIndex].Drop(transform.position + Vector3.up * dropLaunch);
+            Collectable droppedCollectable = _katamariCollection[dropIndex];
+            droppedCollectable.Drop(transform.position + Vector3.up * dropLaunch);
             _katamariCollection.RemoveAt(dropIndex);
+
+            NPC npc = droppedCollectable.GetComponent<NPC>();
+            if(npc != null)
+            {
+                npc.enabled = true;
+            }
 
             // Finally, remove the entry from the _katamariCollection.
 

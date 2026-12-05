@@ -15,7 +15,6 @@ public class Collectable : MonoBehaviour
     // Add a member varible to represent each collectable's rarity. Make sure
     //      it can be tuned from the Inspector.
 
-    private Collider[] _colliders = new Collider[2];
     private Rigidbody _rigidbody;
     private GameController _gameController;
 
@@ -25,8 +24,6 @@ public class Collectable : MonoBehaviour
     private void Start ()
     {
         _gameController = FindFirstObjectByType<GameController>();
-        _colliders[0] = gameObject.GetComponent<BoxCollider>();
-        _colliders[1] = gameObject.GetComponent<CapsuleCollider>();
         _rigidbody = gameObject.GetComponent<Rigidbody>();
     }
 
@@ -38,7 +35,7 @@ public class Collectable : MonoBehaviour
         gameObject.transform.SetParent(parent.transform);
         gameObject.transform.position = parent.transform.position;
         // Disable all of this object's colliders.
-        foreach(Collider collider in _colliders)
+        foreach(Collider collider in gameObject.GetComponents<Collider>())
         {
             collider.enabled = false;
         }
@@ -62,7 +59,7 @@ public class Collectable : MonoBehaviour
         
 
         // Enable all of this object's colliders.
-        foreach(Collider collider in _colliders)
+        foreach(Collider collider in gameObject.GetComponents<Collider>())
         {
             collider.enabled = true;
         }

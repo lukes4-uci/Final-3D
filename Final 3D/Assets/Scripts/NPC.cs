@@ -22,7 +22,7 @@ public class NPC : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Update()
     {
-        if (Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
+        if (Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance && !_wasCaptured)
         {
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
@@ -67,6 +67,10 @@ public class NPC : MonoBehaviour
         if(_wasCaptured)
         {
             //explode
+            Debug.Log($"Collided with {collision.gameObject.name}; I'M EXPLODING!!!");
+            Instantiate(_explosionVFX, gameObject.transform.position, Quaternion.LookRotation(gameObject.transform.forward, gameObject.transform.up));
+            Destroy(gameObject);
+
         }
     }
 }
