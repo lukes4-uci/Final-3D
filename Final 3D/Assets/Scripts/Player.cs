@@ -51,7 +51,8 @@ public class Player : MonoBehaviour
         {
             _animator.SetBool("isIdle", true);
         }
-        transform.Translate(horizontal * _moveSpeed * Time.deltaTime, 0, vertical * _moveSpeed * Time.deltaTime);
+        // transform.Translate(horizontal * _moveSpeed * Time.deltaTime, 0, vertical * _moveSpeed * Time.deltaTime);
+        _playerRigidbody.linearVelocity = (transform.forward * vertical + transform.right * horizontal) * _moveSpeed;
 
         if(Input.GetKeyDown(KeyCode.Space) && _isGrounded)
         {
