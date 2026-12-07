@@ -9,17 +9,20 @@ When I was initially implemented the NPCs within the game, the most pressing iss
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
+https://oyster-ken.itch.io/gdim31-final
 ui is very clear and sound effects work, but it does feel like there aren't a lot of collectables for this type of game
 
 #### Report 2
+https://nana-chien.itch.io/final-3d
 mechanically everything works well, however items are a bit sparse and the sphere can phase through and get blocked off by buildings and terrain. other than that though there's no very obvious problems
 
 ### Milestone 2
 #### Report 1
-TODO.
-
+https://aquaflora.itch.io/milestone-2
+animations are very well done, and mechanically everything works. however, falling speed (specifically after the highest jump point) is very fast, the foreground/background items sometimes disappear around 10 seconds into the game, and the UI extends past the top of the screen
 #### Report 2
-TODO.
+https://deeel.itch.io/gdim-31-final
+a couple of issues i found, mostly related to items: items are being counted for points twice, and the mushroom is stuck out of bounds inside of the leftmost building. fix some of these minor issues and you should be good to go
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
